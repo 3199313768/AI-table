@@ -81,6 +81,10 @@ export async function POST(req: Request) {
   const url = baseUrl.endsWith('/v1') ? `${baseUrl}/chat/completions` : `${baseUrl}/v1/chat/completions`;
 
   const summaryModel = body.summary_model || process.env.DEEPSEEK_SUMMARY_MODEL || 'deepseek-chat';
+  
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 300000); // 300s timeout
+
   const resp = await fetch(url, {
     method: 'POST',
     headers: {
@@ -96,7 +100,10 @@ export async function POST(req: Request) {
       ],
       response_format: { type: 'json_object' },
     }),
+    signal: controller.signal,
   });
+  
+  clearTimeout(timeoutId);
 
   if (!resp.ok) {
     const text = await resp.text().catch(() => '');

@@ -746,7 +746,7 @@ export default function RoundtableDiscussion({
       lastRequestedSpeakerIdRef.current = nextSpeakerId;
       
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 60000); // 60秒超时
+      const timeoutId = setTimeout(() => controller.abort(), 300000); // 300秒超时
 
       // Dynamic Routing Logic
       let routedSpeakerId = nextSpeakerId;

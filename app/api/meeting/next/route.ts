@@ -140,7 +140,7 @@ export async function POST(req: Request) {
 
   let resp: Response;
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 60000);
+  const timeoutId = setTimeout(() => controller.abort(), 300000);
   try {
     resp = await fetch(url, {
       method: 'POST',
