@@ -1,0 +1,498 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: #000000;
+  color: #ededed;
+  font-family: Arial, Helvetica, sans-serif;
+  /* 移动端视口高度修正 */
+  min-height: 100dvh;
+  min-height: -webkit-fill-available;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 安全区域：刘海屏/底部横条/虚拟按键 */
+.safe-area-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.safe-area-pt {
+  padding-top: env(safe-area-inset-top, 0);
+}
+
+.safe-area-inset-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+/* 触控友好：最小点击区域约 44px */
+@media (pointer: coarse) {
+  .touch-target-min {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* 移动端避免输入框触发缩放 */
+@media (max-width: 768px) {
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* 淡入动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* 黄色木质纹理效果 */
+.wood-texture {
+  background-image:
+    repeating-linear-gradient(90deg,
+      rgba(180, 83, 9, 0.25) 0px,
+      transparent 1px,
+      transparent 2px,
+      rgba(180, 83, 9, 0.25) 3px),
+    repeating-linear-gradient(0deg,
+      rgba(146, 64, 14, 0.2) 0px,
+      transparent 1px,
+      transparent 3px,
+      rgba(146, 64, 14, 0.2) 4px);
+  position: relative;
+}
+
+.wood-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%,
+      transparent 30%,
+      rgba(146, 64, 14, 0.2) 31%,
+      rgba(146, 64, 14, 0.2) 32%,
+      transparent 33%);
+  border-radius: inherit;
+}
+
+/* 椅子黄色木质纹理效果 */
+.chair-wood-texture {
+  background-image:
+    repeating-linear-gradient(90deg,
+      rgba(180, 83, 9, 0.3) 0px,
+      transparent 1px,
+      transparent 2px,
+      rgba(180, 83, 9, 0.3) 3px),
+    repeating-linear-gradient(0deg,
+      rgba(146, 64, 14, 0.25) 0px,
+      transparent 1px,
+      transparent 3px,
+      rgba(146, 64, 14, 0.25) 4px),
+    repeating-linear-gradient(45deg,
+      rgba(217, 119, 6, 0.15) 0px,
+      transparent 1px,
+      transparent 8px,
+      rgba(217, 119, 6, 0.15) 9px);
+  position: relative;
+}
+
+.chair-wood-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+      rgba(217, 119, 6, 0.15) 0%,
+      transparent 20%,
+      transparent 80%,
+      rgba(146, 64, 14, 0.2) 100%);
+  border-radius: inherit;
+}
+
+/* 呼吸灯动画 - Pink */
+@keyframes breathePink {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 10px rgba(236, 72, 153, 0.4),
+      0 0 20px rgba(236, 72, 153, 0.2),
+      inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  50% {
+    box-shadow:
+      0 0 20px rgba(236, 72, 153, 0.6),
+      0 0 40px rgba(236, 72, 153, 0.4),
+      inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* 呼吸灯动画 - Green */
+@keyframes breatheGreen {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 10px rgba(34, 197, 94, 0.4),
+      0 0 20px rgba(34, 197, 94, 0.2),
+      inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  50% {
+    box-shadow:
+      0 0 20px rgba(34, 197, 94, 0.6),
+      0 0 40px rgba(34, 197, 94, 0.4),
+      inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* 呼吸灯动画 - Slate */
+@keyframes breatheSlate {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 10px rgba(100, 116, 139, 0.4),
+      0 0 20px rgba(100, 116, 139, 0.2),
+      inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  50% {
+    box-shadow:
+      0 0 20px rgba(100, 116, 139, 0.6),
+      0 0 40px rgba(100, 116, 139, 0.4),
+      inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* 呼吸灯动画 - Yellow */
+@keyframes breatheYellow {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 10px rgba(234, 179, 8, 0.4),
+      0 0 20px rgba(234, 179, 8, 0.2),
+      inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  50% {
+    box-shadow:
+      0 0 20px rgba(234, 179, 8, 0.6),
+      0 0 40px rgba(234, 179, 8, 0.4),
+      inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* 呼吸灯动画类 */
+.animate-breathe-pink {
+  animation: breathePink 2.5s ease-in-out infinite;
+}
+
+.animate-breathe-green {
+  animation: breatheGreen 2.5s ease-in-out infinite;
+}
+
+.animate-breathe-slate {
+  animation: breatheSlate 2.5s ease-in-out infinite;
+}
+
+.animate-breathe-yellow {
+  animation: breatheYellow 2.5s ease-in-out infinite;
+}
+
+/* 地板纹理 */
+.floor-texture {
+  background-image:
+    repeating-linear-gradient(0deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      transparent 1px,
+      transparent 50px,
+      rgba(255, 255, 255, 0.02) 51px),
+    repeating-linear-gradient(90deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      transparent 1px,
+      transparent 50px,
+      rgba(255, 255, 255, 0.02) 51px);
+}
+
+/* 呼吸浮动动画 - 每个人节奏错开 */
+@keyframes floatIdle1 {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes floatIdle2 {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes floatIdle3 {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes floatIdle4 {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-float-idle-1 {
+  animation: floatIdle1 3s ease-in-out infinite;
+  animation-delay: 0s;
+}
+
+.animate-float-idle-2 {
+  animation: floatIdle2 3.2s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+.animate-float-idle-3 {
+  animation: floatIdle3 3.5s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.animate-float-idle-4 {
+  animation: floatIdle4 3.8s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+
+/* 弹跳动画 - 说话状态 */
+@keyframes bounceTalking {
+
+  0%,
+  100% {
+    transform: scale(1.1);
+  }
+
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+.animate-bounce-talking {
+  animation: bounceTalking 1.2s ease-in-out infinite;
+}
+
+/* 声波扩散动画 - Pink */
+@keyframes ripplePink {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(236, 72, 153, 0.7),
+      0 0 0 0 rgba(236, 72, 153, 0.5),
+      0 0 0 0 rgba(236, 72, 153, 0.3);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 8px rgba(236, 72, 153, 0),
+      0 0 0 16px rgba(236, 72, 153, 0),
+      0 0 0 24px rgba(236, 72, 153, 0);
+  }
+
+  100% {
+    box-shadow:
+      0 0 0 16px rgba(236, 72, 153, 0),
+      0 0 0 32px rgba(236, 72, 153, 0),
+      0 0 0 48px rgba(236, 72, 153, 0);
+  }
+}
+
+/* 声波扩散动画 - Green */
+@keyframes rippleGreen {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(34, 197, 94, 0.7),
+      0 0 0 0 rgba(34, 197, 94, 0.5),
+      0 0 0 0 rgba(34, 197, 94, 0.3);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 8px rgba(34, 197, 94, 0),
+      0 0 0 16px rgba(34, 197, 94, 0),
+      0 0 0 24px rgba(34, 197, 94, 0);
+  }
+
+  100% {
+    box-shadow:
+      0 0 0 16px rgba(34, 197, 94, 0),
+      0 0 0 32px rgba(34, 197, 94, 0),
+      0 0 0 48px rgba(34, 197, 94, 0);
+  }
+}
+
+/* 声波扩散动画 - Slate */
+@keyframes rippleSlate {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(100, 116, 139, 0.7),
+      0 0 0 0 rgba(100, 116, 139, 0.5),
+      0 0 0 0 rgba(100, 116, 139, 0.3);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 8px rgba(100, 116, 139, 0),
+      0 0 0 16px rgba(100, 116, 139, 0),
+      0 0 0 24px rgba(100, 116, 139, 0);
+  }
+
+  100% {
+    box-shadow:
+      0 0 0 16px rgba(100, 116, 139, 0),
+      0 0 0 32px rgba(100, 116, 139, 0),
+      0 0 0 48px rgba(100, 116, 139, 0);
+  }
+}
+
+/* 声波扩散动画 - Yellow */
+@keyframes rippleYellow {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(234, 179, 8, 0.7),
+      0 0 0 0 rgba(234, 179, 8, 0.5),
+      0 0 0 0 rgba(234, 179, 8, 0.3);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 8px rgba(234, 179, 8, 0),
+      0 0 0 16px rgba(234, 179, 8, 0),
+      0 0 0 24px rgba(234, 179, 8, 0);
+  }
+
+  100% {
+    box-shadow:
+      0 0 0 16px rgba(234, 179, 8, 0),
+      0 0 0 32px rgba(234, 179, 8, 0),
+      0 0 0 48px rgba(234, 179, 8, 0);
+  }
+}
+
+.animate-ripple-pink {
+  animation: ripplePink 1.5s ease-out infinite;
+}
+
+.animate-ripple-green {
+  animation: rippleGreen 1.5s ease-out infinite;
+}
+
+.animate-ripple-slate {
+  animation: rippleSlate 1.5s ease-out infinite;
+}
+
+.animate-ripple-yellow {
+  animation: rippleYellow 1.5s ease-out infinite;
+}
+
+/* 气泡生长动画 */
+@keyframes bubbleGrow {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-bubble-grow {
+  animation: bubbleGrow 0.3s ease-out;
+}
+
+/* 椅子高亮动画 - 说话时椅子会有轻微的高亮效果 */
+@keyframes chairHighlight {
+
+  0%,
+  100% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+
+  50% {
+    filter: brightness(1.2);
+    transform: scale(1.02);
+  }
+}
+
+.animate-chair-highlight {
+  animation: chairHighlight 2s ease-in-out infinite;
+}
+
+/* 身体高亮动画 - 说话时身体会有轻微的高亮效果 */
+@keyframes bodyHighlight {
+
+  0%,
+  100% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+
+  50% {
+    filter: brightness(1.15);
+    transform: scale(1.01);
+  }
+}
+
+.animate-body-highlight {
+  animation: bodyHighlight 2s ease-in-out infinite;
+}
